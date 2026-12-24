@@ -7,9 +7,30 @@
 // 이전 학기는 자동으로 /semesters/<학기>/ 로 내려간다.
 export const CURRENT_SEMESTER = "2026-2";
 
-// 현재 학기가 아직 제출 수집 중일 때 전체 팀 수. 전원 제출이 끝나면 null 로.
-// 값이 있으면 현재 학기 페이지에 "업데이트 중" 안내가 뜬다. (SemesterProjects.tsx)
-export const CURRENT_SEMESTER_TOTAL_TEAMS: number | null = 66;
+// 현재 학기가 아직 제출 수집 중일 때의 확정 숫자·학교 명단.
+// 전원 제출이 끝나면 null 로 바꾸면 통계가 데이터 집계로, 학교 칩이 제출 학교만으로 돌아간다.
+// - totals: 히어로 문구에 고정 표기 (대학·학생·팀·사회혁신가)
+// - schools: 필터 칩에 미제출 학교까지 전부 노출 (normSchool 축약 표기 기준)
+export const CURRENT_SEMESTER_PROGRESS: {
+  totals: { schools: number; students: number; teams: number; orgs: number };
+  schools: string[];
+} | null = {
+  totals: { schools: 12, students: 320, teams: 66, orgs: 21 },
+  schools: [
+    "가천대",
+    "경운대",
+    "고려대 세종",
+    "동국대",
+    "부산외대",
+    "서울대",
+    "서울시립대",
+    "서울여대",
+    "한라대",
+    "GIST",
+    "KAIST",
+    "UNIST",
+  ],
+};
 
 // 26-1 상세는 이미 /projects/1 … /projects/40 으로 공유돼 있어 숫자 ID 를 유지한다.
 // 나머지 학기는 "2025-2-1" 처럼 학기 접두사를 붙여 ID 충돌을 막는다. (src/lib/sheet.ts)

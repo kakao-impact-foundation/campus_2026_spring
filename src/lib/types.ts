@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { CATEGORIES } from "./categories";
 import { CURRENT_SEMESTER } from "./semesters";
 
 // 상세 페이지 스토리(주관식 5문항)
@@ -21,7 +20,7 @@ export const ProjectSchema = z.object({
   team: z.string(),
   name: z.string(),
   oneLiner: z.string(),
-  category: z.enum(CATEGORIES).optional(),
+  category: z.string().optional(),
   award: z.string().default(""), // 수상 프로젝트 (상 이름, 없으면 "")
 
   // 한눈에 보기

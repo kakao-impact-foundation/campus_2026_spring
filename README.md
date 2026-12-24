@@ -23,7 +23,10 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4
   이전 학기는 `/semesters/<학기>` 로 내려가고 홈은 새 학기가 된다.
 - 상세 URL: 26-1 은 기존 공유 링크 유지를 위해 `/projects/37`, 그 외 학기는 `/projects/2025-2-3`.
 - 주제 카테고리 필터는 그 학기 **모든** 사회혁신조직이 `src/lib/categories.ts` 의
-  `CATEGORY_ORGS` 에 매핑됐을 때만 켜지고, 그렇지 않으면 조직 목록만 보여준다.
+  `SEMESTER_CATEGORY_ORGS[학기]` 에 매핑됐을 때만 켜지고, 그렇지 않으면 조직 목록만 보여준다.
+- 제출 수집 중인 학기는 `src/lib/semesters.ts` 의 `CURRENT_SEMESTER_PROGRESS` 로
+  고정 통계(대학·학생·팀·사회혁신가)와 전체 학교 칩(미제출 포함)을 노출하고,
+  결과 없는 필터에 "제출 진행 중" 안내를 띄운다. 전원 제출이 끝나면 null 로.
 - 시트에 비어 있는 항목은 상세에서 제목까지 숨긴다(빈 섹션은 섹션 번호도 다시 매김).
 
 ## 데이터

@@ -3,7 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Project } from "@/lib/types";
-import { CATEGORIES, Category } from "@/lib/categories";
+import { categoriesOf, sameOrg } from "@/lib/categories";
+import {
+  CURRENT_SEMESTER,
+  CURRENT_SEMESTER_PROGRESS,
+} from "@/lib/semesters";
 import FilterSidebar, { Selection } from "./FilterSidebar";
 import SchoolBar from "./SchoolBar";
 import ProjectCard from "./ProjectCard";
@@ -33,7 +37,17 @@ function shuffleSeeded<T>(arr: T[], seed: number): T[] {
   return r;
 }
 
-export default function ProjectGrid({ projects }: { projects: Project[] }) {
+export default function ProjectGrid({
+  semester,
+  projects,
+}: {
+  semester: string;
+  projects: Project[];
+}) {
+  // 제출 수집 중인 현재 학기 — 학교 칩을 미제출 학교까지 전부 깔고,
+  // 결과 없는 필터에 "제출 진행 중" 안내를 띄운다.
+  const collecting =
+    semester === CURRENT_SEMESTER ? CURRENT_SEMESTER_PROGRESS : null;
   // 렌더링의 단일 소스 = React state. URL 쿼리는 "공유용"으로 History API 동기화.
   // (정적 export 에서는 쿼리 URL 하드 로드 후 router.replace 가 무동작이 되는 문제가
   //  있어, 라우터 내비게이션 대신 상태+history.replaceState 로 처리한다.)
@@ -42,10 +56,14 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
 
   const schools = useMemo(() => {
     const present = [...new Set(projects.map((p) => p.school))];
-    const known = SCHOOL_ORDER.filter((s) => present.includes(s));
-    const rest = present.filter((s) => !SCHOOL_ORDER.includes(s));
+    // 수집 중인 학기: 참여 학교 명단 전체 노출 (미제출 학교 포함)
+    const order = collecting ? collecting.schools : SCHOOL_ORDER;
+    const known = collecting
+      ? [...order]
+      : order.filter((s) => present.includes(s));
+    const rest = present.filter((s) => !order.includes(s));
     return ["전체", ...known, ...rest];
-  }, [projects]);
+  }, [projects, collecting]);
   const orgSet = useMemo(() => new Set(projects.map((p) => p.org)), [projects]);
 
   // 주제 카테고리는 이 학기의 모든 사회혁신조직이 CATEGORY_ORGS 에 매핑돼 있을 때만.
@@ -64,8 +82,8 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
   const [selection, setSelectionState] = useState<Selection>(() => {
     const cat = searchParams.get("cat");
     const catValid =
-      showCategories && !!cat && (CATEGORIES as readonly string[]).includes(cat);
-    if (catValid) return { kind: "cat", val: cat as Category };
+      showCategories && !!cat && categoriesOf(semester).includes(cat);
+    if (catValid) return { kind: "cat", val: cat };
     const org = searchParams.get("org");
     if (org && orgSet.has(org)) return { kind: "org", val: org };
     return { kind: "all" };
@@ -99,7 +117,8 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
     const filtered = projects.filter((p) => {
       if (school !== "전체" && p.school !== school) return false;
       if (selection.kind === "cat") return p.category === selection.val;
-      if (selection.kind === "org") return p.org === selection.val;
+      // 조직명은 시트·아카이브 간 공백 표기 차이를 무시하고 비교
+      if (selection.kind === "org") return sameOrg(p.org, selection.val);
       return true;
     });
     return shuffleSeeded(filtered, seed);
@@ -130,6 +149,7 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
         {/* 스크롤 시 헤더(80px) 아래에 고정 */}
         <div className="sticky top-[96px] self-start max-[780px]:static">
           <FilterSidebar
+            semester={semester}
             projects={projects}
             showCategories={showCategories}
             selection={selection}
@@ -161,6 +181,22 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
               {list.map((p) => (
                 <ProjectCard key={p.id} project={p} />
               ))}
+            </div>
+          ) : collecting ? (
+            /* 수집 중 학기 — 아직 제출 전인 학교·조직 */
+            <div className="py-[70px] text-center">
+              <p className="text-[16px] font-bold text-ink">
+                제출 진행 중입니다
+              </p>
+              <p className="mt-1.5 text-sm text-muted">
+                프로젝트가 업로드되는 대로 이곳에 공개됩니다.
+              </p>
+              <button
+                onClick={reset}
+                className="mt-3 px-2.5 py-1 text-[12.5px] text-muted hover:text-ink"
+              >
+                전체 보기
+              </button>
             </div>
           ) : (
             <div className="py-[70px] text-center text-muted">

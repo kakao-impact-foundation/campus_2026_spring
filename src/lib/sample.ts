@@ -75,7 +75,7 @@ export const SAMPLE_PROJECTS: Project[] = RAW.map((r, i) =>
     team: r.team,
     name: r.name,
     oneLiner: r.oneLiner,
-    category: categoryOf(r.org),
+    category: categoryOf("2026-1", r.org),
     outputType: "웹·모바일 서비스",
     stage: "프로토타입 완성 (주요 기능 개발을 완료했으며 시연 또는 테스트가 가능해요.)",
     techField: r.techField,

@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { Project } from "@/lib/types";
 import {
-  CATEGORIES,
   CATEGORY_COLOR,
-  CATEGORY_ORGS,
+  SEMESTER_CATEGORY_ORGS,
+  categoriesOf,
+  sameOrg,
   Category,
 } from "@/lib/categories";
 
@@ -16,8 +17,9 @@ export type Selection =
   | { kind: "org"; val: string };
 
 type Props = {
+  semester: string;
   projects: Project[];
-  // 주제 카테고리 그룹으로 묶어 보여줄지 (과거 학기는 조직 매핑이 없어 false).
+  // 주제 카테고리 그룹으로 묶어 보여줄지 (매핑 없는 학기는 false).
   showCategories: boolean;
   selection: Selection;
   onSelect: (s: Selection) => void;
@@ -25,17 +27,20 @@ type Props = {
 };
 
 export default function FilterSidebar({
+  semester,
   projects,
   showCategories,
   selection,
   onSelect,
   onReset,
 }: Props) {
-  // 카운트는 학교 필터와 무관하게 전체 기준 (시안 동작과 동일)
-  const orgCount: Record<string, number> = {};
-  for (const p of projects) orgCount[p.org] = (orgCount[p.org] ?? 0) + 1;
+  // 카운트는 학교 필터와 무관하게 전체 기준 (시안 동작과 동일).
+  // 조직명은 공백 표기 차이를 무시하고 센다.
+  const categoryOrgs = SEMESTER_CATEGORY_ORGS[semester] ?? {};
+  const orgCountOf = (org: string) =>
+    projects.filter((p) => sameOrg(p.org, org)).length;
   const catCount = (c: Category) =>
-    CATEGORY_ORGS[c].reduce((s, o) => s + (orgCount[o] ?? 0), 0);
+    projects.filter((p) => p.category === c).length;
   // 카테고리 없이 보여줄 때의 조직 목록 (시트 등장 순서)
   const orgs = [...new Set(projects.map((p) => p.org))].filter(Boolean);
 
@@ -102,7 +107,7 @@ export default function FilterSidebar({
 
         {showCategories ? (
           <ul className="mb-[22px] list-none">
-            {CATEGORIES.map((cat) => {
+            {categoriesOf(semester).map((cat) => {
               const color = CATEGORY_COLOR[cat];
               const catActive =
                 selection.kind === "cat" && selection.val === cat;
@@ -127,7 +132,7 @@ export default function FilterSidebar({
                   </button>
 
                   <ul className="mt-0.5 mb-2 list-none">
-                    {CATEGORY_ORGS[cat].map((org) => {
+                    {(categoryOrgs[cat] ?? []).map((org) => {
                       const orgActive =
                         selection.kind === "org" && selection.val === org;
                       return (
@@ -147,7 +152,7 @@ export default function FilterSidebar({
                               {org}
                             </span>
                             <span className="text-[11.5px] text-muted">
-                              {orgCount[org] ?? 0}
+                              {orgCountOf(org)}
                             </span>
                           </button>
                         </li>
@@ -173,7 +178,7 @@ export default function FilterSidebar({
                   >
                     <span>{org}</span>
                     <span className="text-xs font-semibold text-muted">
-                      {orgCount[org] ?? 0}
+                      {orgCountOf(org)}
                     </span>
                   </button>
                 </li>

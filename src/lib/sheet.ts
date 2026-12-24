@@ -135,6 +135,13 @@ export function parseCsv(text: string): string[][] {
 const SCHOOL_ALIAS: Record<string, string> = {
   이화여자대학교: "이화여대",
   이화여자대: "이화여대",
+  서울여자대학교: "서울여대",
+  서울여자대: "서울여대",
+  부산외국어대학교: "부산외대",
+  부산외국어대: "부산외대",
+  "고려대학교 세종": "고려대 세종",
+  "고려대학교(세종)": "고려대 세종",
+  "고려대(세종)": "고려대 세종",
 };
 function normSchool(raw: string): string {
   const t = raw.trim();
@@ -175,7 +182,7 @@ function normalize(r: Row, semester: string, n: number): Project {
     team: (r[COL.team] ?? "").trim(),
     name: titleOf(r),
     oneLiner: (r[COL.oneLiner] ?? "").trim(),
-    category: categoryOf(org),
+    category: categoryOf(semester, org),
     award: (r[COL.award] ?? "").trim(),
     outputType: r[COL.outputType] ?? "",
     outputTech: outputTechOf(r),

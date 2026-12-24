@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getProjectsBySemester } from "@/lib/projects";
-import { CURRENT_SEMESTER } from "@/lib/semesters";
 import FeaturedProjects from "@/components/FeaturedProjects";
 import FaqTabs from "@/components/FaqTabs";
 import ApplyButton from "@/components/ApplyButton";
@@ -392,10 +391,9 @@ const PARTNER_SCHOOLS: { name: string; logo: string; imgCls?: string }[] = [
 ];
 
 export default async function Partner() {
-  // 이름 기준 매칭이라 과거 학기 동명 프로젝트가 잡히지 않게 현재 학기로 한정한다.
-  const featured = featuredProjects(
-    await getProjectsBySemester(CURRENT_SEMESTER),
-  );
+  // 이름 기준 매칭이라 동명 프로젝트가 잡히지 않게 학기를 한정한다.
+  // 큐레이션(FEATURED_NAMES)이 26-1 프로젝트라 26-1 로 고정.
+  const featured = featuredProjects(await getProjectsBySemester("2026-1"));
   return (
     <>
       {/* Hero — 배경 이미지 풀블리드 밴드 (본문 흰 배경과 구분) */}

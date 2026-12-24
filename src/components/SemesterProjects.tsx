@@ -3,6 +3,10 @@ import Hero from "@/components/Hero";
 import ProjectGrid from "@/components/ProjectGrid";
 import SemesterSelect from "@/components/SemesterSelect";
 import { Project } from "@/lib/types";
+import {
+  CURRENT_SEMESTER,
+  CURRENT_SEMESTER_TOTAL_TEAMS,
+} from "@/lib/semesters";
 
 // 학기 목록 페이지 본문 — 홈(/ = 현재 학기)과 /semesters/[sem] 이 공유한다.
 // 히어로 통계는 넘겨받은 학기의 프로젝트만으로 집계한다.
@@ -37,9 +41,16 @@ export default function SemesterProjects({
         projects={projects.length}
       />
 
-      {/* 학기 전환 — 카드 그리드 상단 우측 */}
+      {/* 학기 전환 — 카드 그리드 상단 우측. 수집 중 안내는 같은 줄 좌측 */}
       {semesters.length > 1 && (
-        <div className="mx-auto mb-6 flex max-w-[1280px] justify-end px-8">
+        <div className="mx-auto mb-6 flex max-w-[1280px] flex-wrap items-center justify-end gap-x-6 gap-y-3 px-8">
+          {semester === CURRENT_SEMESTER &&
+            CURRENT_SEMESTER_TOTAL_TEAMS !== null && (
+              <p className="mr-auto text-[13.5px] font-medium text-muted">
+                프로젝트 제출이 진행 중입니다 — 전체 {CURRENT_SEMESTER_TOTAL_TEAMS}
+                팀 중 {projects.length}팀 공개, 제출되는 대로 계속 업데이트돼요
+              </p>
+            )}
           <SemesterSelect semester={semester} semesters={semesters} />
         </div>
       )}

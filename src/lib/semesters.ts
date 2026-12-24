@@ -5,7 +5,11 @@
 
 // 홈(/)이 보여주는 학기. 새 학기가 시작되면 이 값만 바꾸면
 // 이전 학기는 자동으로 /semesters/<학기>/ 로 내려간다.
-export const CURRENT_SEMESTER = "2026-1";
+export const CURRENT_SEMESTER = "2026-2";
+
+// 현재 학기가 아직 제출 수집 중일 때 전체 팀 수. 전원 제출이 끝나면 null 로.
+// 값이 있으면 현재 학기 페이지에 "업데이트 중" 안내가 뜬다. (SemesterProjects.tsx)
+export const CURRENT_SEMESTER_TOTAL_TEAMS: number | null = 66;
 
 // 26-1 상세는 이미 /projects/1 … /projects/40 으로 공유돼 있어 숫자 ID 를 유지한다.
 // 나머지 학기는 "2025-2-1" 처럼 학기 접두사를 붙여 ID 충돌을 막는다. (src/lib/sheet.ts)

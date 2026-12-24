@@ -37,18 +37,18 @@ export const metadata: Metadata = {
     "https://kakao-impact-foundation.github.io/campus_2026_spring/",
   ),
   title: "테크포임팩트 캠퍼스",
-  description: "26-1학기 돕는 기술 보러가기",
+  description: "26-2학기 돕는 기술 보러가기",
   openGraph: {
     type: "website",
     siteName: "테크포임팩트 캠퍼스",
     title: "테크포임팩트 캠퍼스",
-    description: "26-1학기 돕는 기술 보러가기",
+    description: "26-2학기 돕는 기술 보러가기",
     images: [{ url: "og.png", width: 1200, height: 630 }], // public/og.png (1200×630)
   },
   twitter: {
     card: "summary_large_image",
     title: "테크포임팩트 캠퍼스",
-    description: "26-1학기 돕는 기술 보러가기",
+    description: "26-2학기 돕는 기술 보러가기",
     images: ["og.png"],
   },
 };

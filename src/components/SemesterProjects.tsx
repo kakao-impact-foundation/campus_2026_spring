@@ -48,7 +48,7 @@ export default function SemesterProjects({
             CURRENT_SEMESTER_TOTAL_TEAMS !== null && (
               <p className="mr-auto text-[13.5px] font-medium text-muted">
                 프로젝트 제출이 진행 중입니다 — 전체 {CURRENT_SEMESTER_TOTAL_TEAMS}
-                팀 중 {projects.length}팀 공개, 제출되는 대로 계속 업데이트돼요
+                팀 중 {projects.length}팀 업로드 완료
               </p>
             )}
           <SemesterSelect semester={semester} semesters={semesters} />

@@ -42,8 +42,7 @@ export default function SemesterProjects({
         schools={progress ? progress.totals.schools : schools}
         orgs={progress ? progress.totals.orgs : orgs}
         students={progress ? progress.totals.students : students}
-        projects={projects.length}
-        teams={progress ? progress.totals.teams : undefined}
+        teams={progress ? progress.totals.teams : projects.length}
       />
 
       {/* 학기 전환 — 카드 그리드 상단 우측. 수집 중 안내는 같은 줄 좌측 */}

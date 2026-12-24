@@ -8,16 +8,14 @@ export default function Hero({
   schools,
   orgs,
   students,
-  projects,
   teams,
 }: {
   semester: string;
   schools: number;
   orgs: number;
   students: number;
-  projects: number;
-  // 수집 중 학기: 확정 팀 수. 있으면 "N개 팀을 이뤄 … 돕는 기술" 문장으로 바뀐다.
-  teams?: number;
+  // 팀 수. 과거 학기는 프로젝트 수와 같고, 수집 중 학기는 확정 팀 수(66)를 받는다.
+  teams: number;
 }) {
   return (
     <div className="pt-14 pb-10">
@@ -31,23 +29,11 @@ export default function Hero({
           돕는 기술 프로젝트
         </h2>
         <p className="mt-5 text-[18px] text-[#555]">
-          {teams != null ? (
-            <>
-              <b className="font-bold text-ink">{schools}</b>개 대학의{" "}
-              <b className="font-bold text-ink">{students}</b>명 학생들이{" "}
-              <b className="font-bold text-ink">{teams}</b>개 팀을 이뤄{" "}
-              <b className="font-bold text-ink">{orgs}</b>팀의 사회혁신가와 함께
-              만든 돕는 기술을 소개합니다
-            </>
-          ) : (
-            <>
-              <b className="font-bold text-ink">{schools}</b>개 대학의{" "}
-              <b className="font-bold text-ink">{students}</b>명 학생들이{" "}
-              <b className="font-bold text-ink">{orgs}</b>팀의 사회혁신가와 함께
-              만든 <b className="font-bold text-ink">{projects}</b>개의 돕는
-              기술을 소개합니다
-            </>
-          )}
+          <b className="font-bold text-ink">{schools}</b>개 대학의{" "}
+          <b className="font-bold text-ink">{students}</b>명 학생들이{" "}
+          <b className="font-bold text-ink">{teams}</b>개 팀을 이뤄{" "}
+          <b className="font-bold text-ink">{orgs}</b>팀의 사회혁신가와 함께 만든
+          돕는 기술을 소개합니다
         </p>
       </div>
     </div>

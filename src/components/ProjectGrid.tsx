@@ -25,18 +25,6 @@ const SCHOOL_ORDER = [
   "한양대",
 ];
 
-// 시안과 동일한 결정적 셔플 — 서버/클라이언트 렌더 결과가 일치해 하이드레이션 안전.
-function shuffleSeeded<T>(arr: T[], seed: number): T[] {
-  const r = arr.slice();
-  let s = seed;
-  for (let i = r.length - 1; i > 0; i--) {
-    s = (s * 1103515245 + 12345 + i) & 0x7fffffff;
-    const j = Math.floor((i + 1) * (s / 0x7fffffff));
-    [r[i], r[j]] = [r[j], r[i]];
-  }
-  return r;
-}
-
 export default function ProjectGrid({
   semester,
   projects,
@@ -52,7 +40,6 @@ export default function ProjectGrid({
   // (정적 export 에서는 쿼리 URL 하드 로드 후 router.replace 가 무동작이 되는 문제가
   //  있어, 라우터 내비게이션 대신 상태+history.replaceState 로 처리한다.)
   const searchParams = useSearchParams();
-  const [seed, setSeed] = useState(7); // 셔플 순서 — 공유 대상 아님(URL 미포함)
 
   const schools = useMemo(() => {
     const present = [...new Set(projects.map((p) => p.school))];
@@ -121,8 +108,14 @@ export default function ProjectGrid({
       if (selection.kind === "org") return sameOrg(p.org, selection.val);
       return true;
     });
-    return shuffleSeeded(filtered, seed);
-  }, [projects, school, selection, seed]);
+    // 프로젝트명 가나다순 — 한글 먼저, 영문·숫자 시작은 뒤에
+    const startsKo = (s: string) => /^[ㄱ-ㅎ가-힣]/.test(s.trim());
+    return filtered.sort((a, b) => {
+      const ka = startsKo(a.name);
+      if (ka !== startsKo(b.name)) return ka ? -1 : 1;
+      return a.name.localeCompare(b.name, "ko");
+    });
+  }, [projects, school, selection]);
 
   const reset = () => {
     setSchoolState("전체");
@@ -168,12 +161,6 @@ export default function ProjectGrid({
             <span className="text-sm text-muted">
               총 <b className="font-bold text-ink">{list.length}</b>개 프로젝트
             </span>
-            <button
-              onClick={() => setSeed((s) => (s * 7 + 3) & 0x7fffffff)}
-              className="rounded-full bg-soft px-3.5 py-2 text-[13px] font-semibold text-[#444] hover:bg-soft2"
-            >
-              셔플
-            </button>
           </div>
 
           {list.length ? (

@@ -197,7 +197,7 @@ function normalize(r: Row, semester: string, n: number): Project {
     videoUrl: toDrivePreview(r[COL.video]),
     deckUrl: toDrivePreview(r[COL.deck]),
     // TODO: 시트에 유튜브 원본 링크 컬럼 추가되면 매핑 (youtubeUrl)
-    serviceUrl: (r[COL.service] || "").trim() || null,
+    serviceUrl: (r[COL.service] || "").trim() || (r["서비스 배포 링크"] || "").trim() || null,
     repoUrl: (r[COL.repo] || "").trim() || null,
     story: {
       problem: r[COL.problem] ?? "",
